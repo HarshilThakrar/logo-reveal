@@ -1,0 +1,426 @@
+.animation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+/* Spinner Animation */
+.spinner-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-ring {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #646cff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-logo {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse Animation */
+.pulse-logo {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Rotate Animation */
+.rotate-logo {
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade Animation */
+.fade-logo {
+  animation: fade 2s ease-in-out infinite;
+}
+
+@keyframes fade {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Bounce Animation */
+.bounce-logo {
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+/* Scale Animation */
+.scale-logo {
+  animation: scale 2s ease-in-out infinite;
+}
+
+@keyframes scale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Shimmer Animation */
+.shimmer-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-logo {
+  position: relative;
+  z-index: 1;
+}
+
+.shimmer-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+  z-index: 2;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Glow Animation */
+.glow-logo {
+  animation: glow 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(100, 108, 255, 0.5));
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(100, 108, 255, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(100, 108, 255, 0.8));
+  }
+}
+
+/* Loading Reveal Animation */
+.loading-reveal-container {
+  flex-direction: column;
+  gap: 40px;
+}
+
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.progress-bar-wrapper {
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0095aa, #00b8d4, #0095aa, #007a8a, #0095aa);
+  background-size: 300% 100%;
+  border-radius: 15px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 0 20px rgba(0, 149, 170, 0.6),
+    0 0 40px rgba(0, 149, 170, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: progress-gradient-flow 3s linear infinite, progress-pulse 2s ease-in-out infinite;
+  will-change: width;
+}
+
+/* Animated Gradient Flow */
+.progress-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: progress-shine 2s linear infinite;
+}
+
+@keyframes progress-gradient-flow {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes progress-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Glow Effect */
+.progress-glow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: progress-glow-move 2s ease-in-out infinite;
+  filter: blur(8px);
+}
+
+@keyframes progress-glow-move {
+  0%, 100% {
+    left: 0;
+    opacity: 0.8;
+  }
+  50% {
+    left: calc(100% - 20px);
+    opacity: 1;
+  }
+}
+
+/* Pulse Animation */
+@keyframes progress-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(0, 149, 170, 0.6),
+      0 0 40px rgba(0, 149, 170, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(0, 149, 170, 0.8),
+      0 0 60px rgba(0, 149, 170, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* Ripple Effect */
+.progress-ripple {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  animation: ripple-expand 1.5s ease-out infinite;
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: translate(50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Logo Zoom Animation */
+.zoom-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999;
+  animation: zoom-fade-out 1.5s ease-out forwards;
+}
+
+.logo-zoom {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  animation: logo-zoom-in 1.5s ease-out forwards;
+}
+
+@keyframes logo-zoom-in {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.progress-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  min-width: 50px;
+  text-align: center;
+}
+
+.reveal-content {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 40px;
+}
+
+.content-fade-in {
+  animation: fadeInUp 0.8s ease-out;
+  text-align: center;
+  max-width: 600px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-fade-in h1 {
+  font-size: 3em;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.content-fade-in > p {
+  font-size: 1.2em;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.content-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.content-box h2 {
+  color: #646cff;
+  margin-bottom: 15px;
+  font-size: 2em;
+}
+
+.content-box p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 1.1em;
+}
+
